@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Iron Yantra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-charcoal: #1a1a1d;
+            --bg-iron-texture: repeating-linear-gradient(45deg, #2b2b2b 0px, #2b2b2b 2px, #1a1a1d 2px, #1a1a1d 4px);
+            --text-bone: #e8e4d9;
+            --accent-gold: #cfa754;
+            --accent-gold-dim: #8c7035;
+            --accent-rust: #a63e3e;
+            --accent-rust-glow: #d9534f;
+            
+            --font-serif: 'Cinzel Decorative', serif;
+            --font-sans: 'Roboto Condensed', sans-serif;
+            
+            --border-iron: 3px solid #3e3e42;
+            --border-gold: 2px solid var(--accent-gold);
+            --border-rust: 2px solid var(--accent-rust);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-charcoal);
+            background-image: var(--bg-iron-texture);
+            color: var(--text-bone);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- TYPOGRAPHY UTILITIES --- */
+        h1, h2, h3, .serif-title {
+            font-family: var(--font-serif);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .keyword {
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+            letter-spacing: 0.1em;
+        }
+
+        .gold-text { color: var(--accent-gold); }
+        .rust-text { color: var(--accent-rust-glow); }
+        .bone-text { color: var(--text-bone); }
+
+        /* --- MAIN CONTAINER --- */
+        .yantra-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(26, 26, 29, 0.9); /* Semi-transparent overlay on the texture */
+            border: 4px double var(--accent-gold-dim);
+            box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 30px rgba(26,26,29,1);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative screws in corners */
+        .yantra-container::before, .yantra-container::after {
+            content: '+';
+            position: absolute;
+            font-family: var(--font-sans);
+            font-weight: bold;
+            color: #555;
+            font-size: 24px;
+        }
+        .yantra-container::before { top: 5px; left: 10px; }
+        .yantra-container::after { bottom: 5px; right: 10px; }
+
+        .main-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(207, 167, 84, 0.3);
+            border-bottom: var(--border-iron);
+            padding-bottom: 15px;
+        }
+
+        /* --- THE YANTRA LAYOUT (GRID) --- */
+        /* This grid approximates the mandala structure */
+        .yantra-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 20px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* General Styles for Yantra Nodes */
+        .yantra-node {
+            padding: 20px;
+            border: var(--border-iron);
+            background: linear-gradient(135deg, #242428 0%, #1a1a1d 100%);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .yantra-node:hover {
+            border-color: var(--accent-gold-dim);
+            box-shadow: 0 0 15px rgba(207, 167, 84, 0.1);
+        }
+
+        .node-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* --- CENTER: THE BINDU --- */
+        .center-bindu {
+            grid-column: 2;
+            grid-row: 2;
+            border: 3px solid var(--accent-gold);
+            border-radius: 50%; /* Circular */
+            aspect-ratio: 1 / 1; /* Keep it perfectly round */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(207, 167, 84, 0.2), inset 0 0 20px rgba(0,0,0,0.5);
+            z-index: 10; /* Sit above others */
+        }
+
+        .hekate-symbol-placeholder {
+            /* Replace this with an actual SVG trident/moon if available */
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            position: relative;
+        }
+        /* A crude CSS approximation of a trident/crescent */
+        .hekate-symbol-placeholder::after {
+            content: 'Ψ'; /* Trident character */
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mantra {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin: 15px 0;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+        .bindu-note {
+            font-size: 0.85rem;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* --- INNER TRIANGLE (TORCHES) --- */
+        /* We position these relative to the grid cells surrounding the center */
+        .torch-node {
+            border-color: var(--accent-gold-dim);
+            position: relative;
+        }
+        /* Adding a "flame" glow effect */
+        .torch-node::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: 50%;
+            transform: translateX(-50%);
+            width: 10px; height: 10px;
+            background: var(--accent-gold);
+            box-shadow: 0 -5px 15px var(--accent-gold), 0 -5px 25px var(--accent-rust-glow);
+            border-radius: 50% 50% 0 0;
+            opacity: 0.7;
+        }
+
+        .torch-past { grid-column: 1; grid-row: 2; align-self: center; }
+        .torch-future { grid-column: 3; grid-row: 2; align-self: center;}
+        /* The Present torch sits visually "above" the center */
+        .torch-present { 
+            grid-column: 2; 
+            grid-row: 1; 
+            margin-bottom: -30px; /* Overlap towards center */
+            z-index: 5;
+            max-width: 80%;
+            justify-self: center;
+        }
+
+        /* --- OUTER SQUARE (KEYS) --- */
+        .key-node {
+            border: 3px solid #4a4a50; /* Heavier iron look */
+            background: linear-gradient(135deg, #1f1f22 0%, #141416 100%);
+        }
+        .key-node .keyword { color: var(--text-bone); opacity: 0.9; }
+        .key-node .node-icon { color: #555; } /* Dull iron icon color */
+
+        .key-north { grid-column: 1 / span 3; grid-row: 1; justify-self: center; margin-bottom: 20px; max-width: 50%;}
+        .key-south { grid-column: 1 / span 3; grid-row: 3; justify-self: center; margin-top: 20px; max-width: 50%; }
+        .key-west { grid-column: 1; grid-row: 1 / span 3; align-self: center; margin-right: -20px; z-index: 2;}
+        .key-east { grid-column: 3; grid-row: 1 / span 3; align-self: center; margin-left: -20px; z-index: 2;}
+
+
+        /* --- FOOTER: RITUAL PROTOCOL --- */
+        .ritual-footer {
+            margin-top: 40px;
+            border: 3px dashed var(--accent-rust); /* Warning label style */
+            background: rgba(166, 62, 62, 0.1); /* Faint rust tint */
+            padding: 25px;
+            position: relative;
+        }
+
+        .ritual-header {
+            text-align: center;
+            color: var(--accent-rust-glow);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--accent-rust);
+            padding-bottom: 10px;
+        }
+
+        .ritual-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .step-block {
+            flex: 1;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-left: 2px solid var(--accent-rust-dim, #5c2a2a);
+        }
+
+        .step-block h3 {
+            color: var(--text-bone);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .iron-blows-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+        .iron-blows-list li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+        .iron-blows-list li::before {
+            content: '>';
+            color: var(--accent-rust-glow);
+            position: absolute;
+            left: -15px;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .yantra-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+            }
+            /* Change order for mobile linear flow: Center first, then surrounding */
+            .center-bindu { order: 1; aspect-ratio: auto; border-radius: 20px;}
+            .torch-present { order: 2; margin: 0;}
+            .torch-past { order: 3; }
+            .torch-future { order: 4; }
+            .key-north { order: 5; margin: 0; max-width: 100%; }
+            .key-east { order: 6; margin: 0; }
+            .key-south { order: 7; margin: 0; max-width: 100%;}
+            .key-west { order: 8; margin: 0; }
+
+            .ritual-steps {
+                flex-direction: column;
+            }
+            
+            .main-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="yantra-container">
+        <h1 class="main-title">The Iron Yantra</h1>
+
+        <div class="yantra-grid">
+
+            <div class="yantra-node center-bindu">
+                <div class="node-icon hekate-symbol-placeholder">
+                    <i class="fa-solid fa-circle-notch"></i>
+                </div>
+                <h2 class="serif-title gold-text">The Crossroad of Hekate</h2>
+                <span class="keyword gold-text">Freedom</span>
+                <p class="mantra">"Choose the path that doesn’t require you to lie to yourself."</p>
+                <p class="bindu-note bone-text">"Hekate does not choose for you. Her torch doesn’t point. It illuminates."</p>
+            </div>
+
+
+            <div class="yantra-node torch-node torch-present">
+                <div class="node-icon gold-text"><i class="fa-solid fa-fire"></i></div>
+                <h3 class="serif-title">Torch of the Present</h3>
+                <span class="keyword gold-text">Clarity</span>
+                <p>"Stop pretending you don’t see it."</p>
+            </div>
+
+            <div class="yantra-node torch-node torch-past">
+                <div class="node-icon gold-text"><i class="fa-solid fa-fire-flame-simple" style="transform: scaleX(-1);"></i></div>
+                <h3 class="serif-title">Torch of the Past</h3>
+                <span class="keyword gold-text">Pattern</span>
+                <p>"You’ve been here before. Learn the lesson or repeat it."</p>
+            </div>
+
+            <div class="yantra-node torch-node torch-future">
+                <div class="node-icon gold-text"><i class="fa-solid fa-fire-flame-simple"></i></div>
+                <h3 class="serif-title">Torch of the Future</h3>
+                <span class="keyword gold-text">Trajectory</span>
+                <p>"Change direction or follow through. Make peace with the slope."</p>
+            </div>
+
+
+            <div class="yantra-node key-node key-north">
+                <div class="node-icon"><i class="fa-solid fa-key"></i></div>
+                <h3 class="serif-title">Key of Iron</h3>
+                <span class="keyword">Base Reality</span>
+                <p>"Deal with what is, not what you wish is."</p>
+            </div>
+
+            <div class="yantra-node key-node key-east">
+                <div class="node-icon"><i class="fa-solid fa-arrows-left-right-to-line"></i></div>
+                <h3 class="serif-title">Key of Motion</h3>
+                <span class="keyword">Decision</span>
+                <p>"Move. One way or another."</p>
+            </div>
+
+            <div class="yantra-node key-node key-south">
+                <div class="node-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+                <h3 class="serif-title">Key of Weight</h3>
+                <span class="keyword">Responsibility</span>
+                <p>"If you want it, carry it. If you can’t carry it, let it go."</p>
+            </div>
+
+            <div class="yantra-node key-node key-west">
+                <div class="node-icon"><i class="fa-solid fa-scissors"></i></div>
+                <h3 class="serif-title">Key of Severance</h3>
+                <span class="keyword">Cutting</span>
+                <p>"Cut cleanly. Don’t drag it out."</p>
+            </div>
+
+        </div> <div class="ritual-footer">
+            <h2 class="ritual-header serif-title">The Method of Clear Seeing</h2>
+            
+            <div class="ritual-steps">
+                <div class="step-block">
+                    <h3 class="serif-title"><span class="rust-text">Step 1:</span> Alignment</h3>
+                    <p>"Whisper: 'Namah Hekate.' Not as invocation. As alignment."</p>
+                </div>
+                
+                <div class="step-block">
+                    <h3 class="serif-title"><span class="rust-text">Step 2:</span> The Draw</h3>
+                    <p>"Draw one token. Do not redraw. If you can’t face one sign, you can’t face the truth."</p>
+                </div>
+                
+                <div class="step-block">
+                    <h3 class="serif-title"><span class="rust-text">Step 3:</span> The Three Iron Blows</h3>
+                    <p class="bindu-note" style="margin-bottom: 10px;">(For Deep Clarity)</p>
+                    <ul class="iron-blows-list">
+                        <li><strong class="bone-text">Fact:</strong> "What is happening?"</li>
+                        <li><strong class="bone-text">Resistance:</strong> "What am I refusing?"</li>
+                        <li><strong class="bone-text">Action:</strong> "What must be done?"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div> </body>
+</html>
